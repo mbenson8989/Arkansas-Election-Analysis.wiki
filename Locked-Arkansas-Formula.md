@@ -24,6 +24,34 @@ Fitted by least squares across all 75 counties (n = 75): 2022 to 2026 governor r
 
 **Worked example: Pulaski** (largest county). P went from 45.28 to 64.09, a primary-proxy drop of −18.8099 points (the proxy rose). Predicted ΔG = +2.0947 + 0.9792 × (−18.8099) = −16.32. Actual ΔG = −18.14. Difference from the fitted line (actual − predicted) = −1.82. This difference is not the line-11 residual in the template below, which is ΔG minus the proxy-share loss and applies only to counties that lost Democratic Senate-primary votes.
 
+## Share form: S = m × (D/100) + b
+
+```
+2022:              S = 57.97 × (D/100) + 17.57
+2026 (UNOFFICIAL): S = 58.97 × (D/100) + 17.63
+```
+
+- **S** = Democratic governor votes ÷ total ballots cast × 100 (the county's Democratic share of ballots, %).
+- **D** = Democratic primary-share **stand-in**, not party registration: Democratic U.S. Senate primary votes ÷ total primary ballots cast × 100 (the same P used everywhere in this wiki). Arkansas has no party registration, so D is never an official registration share.
+
+| Item | 2022 | 2026 (UNOFFICIAL) |
+|---|---|---|
+| Multiplier m (SE) | 57.97 (3.57) | 58.97 (3.17) |
+| Offset b (SE) | +17.57 (0.89) | +17.63 (0.91) |
+| R² | 0.783 | 0.826 |
+| Mean absolute residual (pts) | 3.98 | 3.98 |
+| Largest residual (pts) | +16.53 (Pulaski) | +15.54 (Dallas) |
+| RMSE (pts) | 5.21 | 5.17 |
+| n (counties) | 75 | 75 |
+
+Fitted by least squares across all 75 counties, each weighted equally; residual = actual S − predicted S. **This is the same line as the locked gap form below, rewritten.** Because G = S − D, the gap-form constants G = m × (D/100) + b convert to the share form by adding 100 to m and keeping b: 2022 −42.03 + 100 = 57.97; 2026 −41.03 + 100 = 58.97. The residuals are identical in both forms, so the scatter points and fit lines on [Graphs](Graphs#5-forward-fit-arkansas-only-constants) show the same county residuals. **Do not plug the gap-form m (about −42) into the share form:** that predicts S badly (mean absolute residual 18.11 points in 2022 and 21.42 in 2026).
+
+**Worked example: Pulaski.** 2022: D = 45.28, predicted S = 57.9722 × 0.4528 + 17.5682 = 43.82; actual S = 60.34; residual +16.53. 2026: D = 64.09, predicted S = 58.9690 × 0.6409 + 17.6318 = 55.42; actual S = 61.01; residual +5.59.
+
+![Share form: S vs D (Democratic primary-share stand-in) with the all-county least-squares line, 2022 and 2026 (2026 UNOFFICIAL).](https://raw.githubusercontent.com/mbenson8989/Arkansas-Election-Analysis/main/AR_Share_Form_S_vs_D_2022_2026.png)
+
+*Share form: S vs D (Democratic primary-share stand-in) with the all-county least-squares line, 2022 and 2026 (2026 UNOFFICIAL).*
+
 ## The equation
 
 - **S** (Democratic vote share) = Democratic governor votes ÷ total ballots cast × 100. Ballots cast is the SOS county turnout figure.
@@ -84,7 +112,7 @@ Fitted by least squares across all 75 counties (n = 75): 2022 to 2026 governor r
 
 ## Arkansas-only constants (forward fit)
 
-The forward surplus equation is fit by least squares across all 75 Arkansas counties, each county weighted equally: **G = m × (P ÷ 100) + b**. It uses Arkansas data only. No other state's constant is reused.
+The forward surplus equation is fit by least squares across all 75 Arkansas counties, each county weighted equally: **G = m × (P ÷ 100) + b**. It uses Arkansas data only. No other state's constant is reused. The same fit in share form (S = m × (D/100) + b, D = the primary-share stand-in) is in [Share form](#share-form-s--m--d100--b) above.
 
 | Fit | n | m (SE) | b (SE) | R² | Residual SE | Within ±1 / ±2 / ±3 pts | Median abs. residual |
 |---|---|---|---|---|---|---|---|
